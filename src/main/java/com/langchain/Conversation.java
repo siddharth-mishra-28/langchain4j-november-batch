@@ -40,7 +40,7 @@ public class Conversation {
             while(sc.hasNextLine()) {
                 System.out.println("You >>");
                 String input = sc.nextLine().trim();
-                String reply = assistant.chat("session123", input);
+                String reply = assistant.chat("session123", input, 10, "action");
                 System.out.println("AI >>"+reply);
             }
         }
