@@ -1,4 +1,4 @@
-package com.langchain;
+package com.langchain.prompttemplate;
 
 import dev.langchain4j.data.message.ChatMessage;
 import dev.langchain4j.store.memory.chat.ChatMemoryStore;

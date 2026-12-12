@@ -1,4 +1,4 @@
-package com.langchain;
+package com.langchain.chatbot;
 
 import dev.langchain4j.memory.chat.ChatMemoryProvider;
 import dev.langchain4j.memory.chat.MessageWindowChatMemory;

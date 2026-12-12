@@ -1,0 +1,8 @@
+The user has submitted the following message:
+
+{{message}}
+
+Instructions:
+- Understand the user's latest message.
+- Consider relevant conversation history.
+- Answer the latest question appropriately.

@@ -1,4 +1,4 @@
-package com.langchain;
+package com.langchain.chatbot;
 
 import dev.langchain4j.service.MemoryId;
 import dev.langchain4j.service.SystemMessage;
@@ -10,5 +10,8 @@ public interface Assistant {
 
     @SystemMessage("You are a helpful Assistant who specializes in story telling for {{ageGroup}} and category {{category}}")
     @UserMessage("{{message}}")
-    String chat(@MemoryId String memoryId, @V("message") String message, @V("ageGroup") int ageGroup, @V("category") String category);
+    String chat(@MemoryId String memoryId,
+                @V("message") String message,
+                @V("ageGroup") int ageGroup,
+                @V("category") String category);
 }

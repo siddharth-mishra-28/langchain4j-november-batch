@@ -1,4 +1,4 @@
-package com.langchain;
+package com.langchain.chatbot;
 
 import dev.langchain4j.data.message.SystemMessage;
 import dev.langchain4j.data.message.UserMessage;
