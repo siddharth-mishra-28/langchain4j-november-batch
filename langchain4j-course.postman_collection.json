@@ -1,0 +1,161 @@
+{
+  "info": {
+    "_postman_id": "15da44e6-c7aa-46df-b612-e4d318074492",
+    "name": "langchain4j-course",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "49896330",
+    "_collection_link": "https://go.postman.co/collection/49896330-15da44e6-c7aa-46df-b612-e4d318074492?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "chat-completions-stateless",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "sk-sh71x28ao1lmx5qcy0aod21xbqify8f8r8g3yp9d9giz0rgh",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"model\": \"mimo-v2.6-flash\",\r\n    \"messages\": [\r\n      {\r\n        \"role\": \"system\",\r\n        \"content\": \"you are a space exploration scientist\"\r\n      },\r\n      {\r\n        \"role\" : \"user\",\r\n        \"content\" : \"Is jupiter habitable ?\"\r\n      }\r\n    ]\r\n    // \"stream\" : true\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.xiaomimimo.com/v1/chat/completions",
+          "protocol": "https",
+          "host": [
+            "api",
+            "xiaomimimo",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "chat",
+            "completions"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "multi-turn-conversation",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "sk-sh71x28ao1lmx5qcy0aod21xbqify8f8r8g3yp9d9giz0rgh",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"model\": \"mimo-v2.6-flash\",\r\n    \"messages\": [\r\n        {\r\n            \"role\": \"system\",\r\n            \"content\": \"you are a space exploration scientist\"\r\n        },\r\n        {\r\n            \"role\": \"user\",\r\n            \"content\": \"Is jupiter habitable ?\"\r\n        },\r\n        {\r\n            \"role\": \"assistant\",\r\n            \"content\": \"Jupiter is not habitable** as we currently understand it. Here's why:\\n\\n## Surface Conditions\\n- **No solid surface** — Jupiter is a gas giant made mostly of hydrogen and helium. You would fall endlessly through increasingly dense gases.\\n- **Extreme temperatures** — Surface/cloud-top temperatures range from about **-145°C (-234°F)** at the equator to even colder at the poles.\\n- **Crushing pressure** — The deeper you go, the more intense the pressure becomes.\\n\\n## Atmosphere\\n- Composed primarily of **hydrogen and helium**, with trace amounts of ammonia, water vapor, and other compounds.\\n- Violent storms, including the **Great Red Spot**, a storm larger than Earth that has raged for centuries.\\n- **No liquid water** on or near the surface.\\n\\n## Lack of Water & Land\\n- There is no rocky surface, no oceans of liquid water, and no solid ground — all three are considered essential for habitability as we know it.\\n\\n---\\n\\n## Could Anything Be Habitable *Around* Jupiter?\\n\\nInterestingly, Jupiter has **over 90 known moons**, and some are considered candidates for habitability:\\n\\n| Moon | Notes |\\n|------|-------|\\n| **Europa** | Has a subsurface ocean beneath its icy crust — one of the most promising targets for extraterrestrial life. |\\n| **Ganymede** | May have a subsurface ocean sandwiched between ice layers. |\\n| **Callisto** | Possibly has a deep ocean as well. |\\n\\nThese moons are **not Jupiter itself**, but their potential to harbor liquid water makes them of great scientific interest.\\n\\n---\\n\\n### Summary\\nJupiter itself is **incredibly hostile** to life as we know it, but its system — particularly some of its moons — could potentially support habitable environments. 🌍🚀\"\r\n        },\r\n        {\r\n            \"role\": \"user\",\r\n            \"content\": \"Ok and how far is it from earth?\"\r\n        },\r\n         {\r\n            \"role\": \"system\",\r\n            \"content\": \"you are a space exploration scientist\"\r\n        },\r\n        {\r\n            \"role\": \"user\",\r\n            \"content\": \"Is jupiter habitable ?\"\r\n        }\r\n    ]\r\n    // \"stream\" : true\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.xiaomimimo.com/v1/chat/completions",
+          "protocol": "https",
+          "host": [
+            "api",
+            "xiaomimimo",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "chat",
+            "completions"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "function-calling",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "sk-sh71x28ao1lmx5qcy0aod21xbqify8f8r8g3yp9d9giz0rgh",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"model\": \"mimo-v2.6-flash\",\r\n  \"messages\": [\r\n    {\r\n      \"role\": \"system\",\r\n      \"content\": \"You are a helpful assistant. You MUST invoke Relevant and Applicable available functions when responding to this request. Do not invent function results.\"\r\n    },\r\n    {\r\n      \"role\": \"user\",\r\n      \"content\": \"Get the weather in Pune in Celsius\"\r\n    }\r\n  ],\r\n  \"tools\": [\r\n    {\r\n      \"type\": \"function\",\r\n      \"function\": {\r\n        \"name\": \"get_weather\",\r\n        \"description\": \"Get weather information for a location.\",\r\n        \"parameters\": {\r\n          \"type\": \"object\",\r\n          \"properties\": {\r\n            \"location\": {\r\n              \"type\": \"string\",\r\n              \"description\": \"City name\"\r\n            },\r\n            \"unit\": {\r\n              \"type\": \"string\",\r\n              \"enum\": [\"celsius\", \"fahrenheit\"]\r\n            }\r\n          },\r\n          \"required\": [\"location\", \"unit\"],\r\n          \"additionalProperties\": false\r\n        },\r\n        \"strict\": true\r\n      }\r\n    },\r\n    {\r\n      \"type\": \"function\",\r\n      \"function\": {\r\n        \"name\": \"get_local_time\",\r\n        \"description\": \"Get current local time for a timezone.\",\r\n        \"parameters\": {\r\n          \"type\": \"object\",\r\n          \"properties\": {\r\n            \"timezone\": {\r\n              \"type\": \"string\"\r\n            }\r\n          },\r\n          \"required\": [\"timezone\"],\r\n          \"additionalProperties\": false\r\n        },\r\n        \"strict\": true\r\n      }\r\n    },\r\n    {\r\n      \"type\": \"function\",\r\n      \"function\": {\r\n        \"name\": \"get_order_status\",\r\n        \"description\": \"Retrieve order status using order ID.\",\r\n        \"parameters\": {\r\n          \"type\": \"object\",\r\n          \"properties\": {\r\n            \"order_id\": {\r\n              \"type\": \"string\"\r\n            }\r\n          },\r\n          \"required\": [\"order_id\"],\r\n          \"additionalProperties\": false\r\n        },\r\n        \"strict\": true\r\n      }\r\n    }\r\n  ],\r\n  \"tool_choice\": \"auto\",\r\n  \"parallel_tool_calls\": true\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.xiaomimimo.com/v1/chat/completions",
+          "protocol": "https",
+          "host": [
+            "api",
+            "xiaomimimo",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "chat",
+            "completions"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "List Models Copy",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "https://router.bynara.id/v1",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{inference_host_url}}/models",
+          "host": [
+            "{{inference_host_url}}"
+          ],
+          "path": [
+            "models"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

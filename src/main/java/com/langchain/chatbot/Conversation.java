@@ -5,7 +5,6 @@ import dev.langchain4j.memory.chat.MessageWindowChatMemory;
 import dev.langchain4j.model.chat.ChatModel;
 import dev.langchain4j.model.openai.OpenAiChatModel;
 import dev.langchain4j.service.AiServices;
-
 import java.util.Scanner;
 
 public class Conversation {
@@ -40,7 +39,9 @@ public class Conversation {
             while(sc.hasNextLine()) {
                 System.out.println("You >>");
                 String input = sc.nextLine().trim();
-                String reply = assistant.chat("session123", input, 10, "action");
+                String reply = assistant.chat("session123",
+                        input,
+                        10, "action");
                 System.out.println("AI >>"+reply);
             }
         }

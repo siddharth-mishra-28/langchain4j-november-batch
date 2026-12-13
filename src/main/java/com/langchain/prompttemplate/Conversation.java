@@ -41,7 +41,10 @@ public class Conversation {
             while(sc.hasNextLine()) {
                 System.out.println("You >>");
                 String input = sc.nextLine().trim();
-                String reply = assistant.chat("session987", "Content Creator", "English", "Friendly", input);
+                String reply = assistant.chat("session987",
+                        "Content Creator",
+                        "English",
+                        "Friendly", input);
                 System.out.println("AI >>"+reply);
             }
         }
