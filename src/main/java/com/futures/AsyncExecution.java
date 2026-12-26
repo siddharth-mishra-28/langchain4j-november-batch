@@ -6,20 +6,24 @@ import java.util.concurrent.ExecutionException;
 
 public class AsyncExecution {
     public static void main(String[] args) throws ExecutionException, InterruptedException {
-        long start = System.currentTimeMillis();
+        // SYNC
+        System.out.println("Program started..");
+//        System.out.println(fetchData());
+//        System.out.println("Next task..");
 
-        CompletableFuture<String> myFuture = CompletableFuture.supplyAsync(() -> slowCall("Sid", 3000));
-        String val = myFuture.get();
-        System.out.println(val);
-        System.out.println("After future call..");
+        // ASYNC
+        CompletableFuture<String> future = CompletableFuture.supplyAsync(() -> fetchData());
+        future.thenAccept(System.out::println);
+        System.out.println("Processing some other task..");
+        future.join();
     }
 
-    public static String slowCall(String text, long millis) {
+    public static String fetchData() {
         try {
-            Thread.sleep(millis);
+            Thread.sleep(4000);
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }
-        return text;
+        return "some data";
     }
 }
